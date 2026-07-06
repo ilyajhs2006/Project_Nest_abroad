@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NestAbroad — Student Accommodation Finder</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo">
+    <span>Nest</span><span>Abroad</span>
+    <span class="nav-badge">For Indian Students</span>
+  </div>
+  <div class="nav-right">
+    <span class="india-flag">🇮🇳 Made for Indian Students</span>
+    <span class="nav-tag">Free to Browse</span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">✈️ &nbsp;Global Student Housing Network</div>
+  <h1>Your home<br><em>away from home,</em><br>anywhere.</h1>
+  <p>Find verified dorms, hostels, and stays across 10+ countries — connect directly with owners, no middleman, no fees.</p>
+</div>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-num">120+</div>
+    <div class="stat-label">Listed Properties</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">10</div>
+    <div class="stat-label">Countries</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">80+</div>
+    <div class="stat-label">Verified Owners</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">Free</div>
+    <div class="stat-label">Direct Contact</div>
+  </div>
+</div>
+
+<!-- SEARCH -->
+<div class="search-section">
+  <div class="search-wrapper">
+    <div class="search-group">
+      <label>Country</label>
+      <select id="countryFilter" onchange="applyFilters()">
+        <option value="">All Countries</option>
+        <option value="usa">🇺🇸 United States</option>
+        <option value="uk">🇬🇧 United Kingdom</option>
+        <option value="canada">🇨🇦 Canada</option>
+        <option value="australia">🇦🇺 Australia</option>
+        <option value="germany">🇩🇪 Germany</option>
+        <option value="france">🇫🇷 France</option>
+        <option value="singapore">🇸🇬 Singapore</option>
+        <option value="uae">🇦🇪 UAE</option>
+        <option value="newzealand">🇳🇿 New Zealand</option>
+        <option value="netherlands">🇳🇱 Netherlands</option>
+      </select>
+    </div>
+    <div class="search-group">
+      <label>Type</label>
+      <select id="typeFilter" onchange="applyFilters()">
+        <option value="">All Types</option>
+        <option value="dorm">University Dorm</option>
+        <option value="hostel">Hostel</option>
+        <option value="stay">Private Stay</option>
+        <option value="pg">PG / Shared</option>
+      </select>
+    </div>
+    <div class="search-group">
+      <label>Search by Name</label>
+      <input type="text" id="nameSearch" placeholder="e.g. Maple House..." oninput="applyFilters()">
+    </div>
+    <button class="search-btn" onclick="applyFilters()">🔍 Search</button>
+  </div>
+</div>
+
+<!-- FILTERS -->
+<div class="filter-section">
+  <span class="filter-label">Budget:</span>
+  <button class="filter-tab active" onclick="setBudget(this,'')">All</button>
+  <button class="filter-tab" onclick="setBudget(this,'budget')">Under ₹60k/mo</button>
+  <button class="filter-tab" onclick="setBudget(this,'mid')">₹60k–1.2L/mo</button>
+  <button class="filter-tab" onclick="setBudget(this,'premium')">Premium</button>
+</div>
+
+<!-- LISTINGS -->
+<div class="country-section" id="listingsContainer"></div>
+<div class="no-results" id="noResults">😕 No accommodations found. Try adjusting your filters!</div>
+
+<!-- DETAIL + GALLERY MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+
+    <!-- PHOTO GALLERY -->
+    <div class="gallery-main">
+      <div class="gallery-slides" id="gallerySlides"></div>
+      <button class="gallery-nav prev" onclick="slideGallery(-1)">&#8592;</button>
+      <button class="gallery-nav next" onclick="slideGallery(1)">&#8594;</button>
+      <div class="gallery-counter" id="galleryCounter">1 / 4</div>
+    </div>
+
+    <!-- THUMBNAILS -->
+    <div class="gallery-thumbs" id="galleryThumbs"></div>
+
+    <!-- BODY: INFO + CONTACT -->
+    <div class="modal-body">
+
+      <!-- LEFT: Info -->
+      <div class="modal-info">
+        <div class="modal-type-badge" id="modalTypeBadge"></div>
+        <div class="modal-title" id="modalTitle">Property Name</div>
+        <div class="modal-location" id="modalLocation">📍 City, Country</div>
+        <div class="modal-amenities" id="modalAmenities"></div>
+        <div class="modal-desc" id="modalDesc"></div>
+        <div class="modal-owner-section">
+          <div class="modal-avatar" id="modalAvatar"></div>
+          <div>
+            <div class="modal-owner-name" id="modalOwnerName"></div>
+            <div class="modal-owner-label">Property Owner</div>
+          </div>
+        </div>
+        <div class="modal-email-row">
+          <span style="color:var(--accent)">✉</span>
+          <span class="modal-email-text" id="modalEmail"></span>
+          <button class="modal-copy-btn" id="modalCopyBtn">Copy</button>
+        </div>
+      </div>
+
+      <!-- RIGHT: Contact Form -->
+      <div class="modal-contact">
+        <div class="contact-heading">Send an Enquiry</div>
+        <div class="contact-sub">Reach out directly — no middleman</div>
+        <div class="modal-field">
+          <label>Your Name</label>
+          <input type="text" placeholder="e.g. Priya Sharma">
+        </div>
+        <div class="modal-field">
+          <label>Your Email</label>
+          <input type="email" placeholder="priya@gmail.com">
+        </div>
+        <div class="modal-field">
+          <label>University / Course</label>
+          <input type="text" placeholder="e.g. MSc CS, IIT Bombay">
+        </div>
+        <div class="modal-field">
+          <label>Move-in Date</label>
+          <input type="text" placeholder="e.g. September 2025">
+        </div>
+        <div class="modal-field">
+          <label>Message</label>
+          <textarea rows="3" placeholder="Hi, I'm a student from India looking for accommodation from..."></textarea>
+        </div>
+        <button class="modal-send" onclick="sendMessage()">📬 Send Enquiry</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✅ Copied to clipboard!</div>
+
+<!-- FOOTER -->
+<footer>
+  <p><span>NestAbroad</span> — Built for Indian Students Going Global &nbsp;|&nbsp; 🇮🇳 Proudly Indian</p>
+  <p style="margin-top:8px;">All listings are user-submitted. Verify details before committing.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
